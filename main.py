@@ -53,3 +53,7 @@ async def main() -> None:
         msg = f"Saved {len(rows)} rows ({charged} charged) for {len(keywords)} keywords × {len(countries)} countries"
         Actor.log.info(msg)
         await Actor.set_status_message(msg)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
