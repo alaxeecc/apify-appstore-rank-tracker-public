@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "app-store-keyword-rank-tracker",
+  "title": "App Store Keyword Rank Tracker (all storefronts)",
+  "description": "Track App Store keyword rankings across any storefront: one row per keyword × country × rank, with app id, developer, rating count, price and link. Official Apple Search API, no login, no captcha, pay per row.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "dockerfile": "../Dockerfile"
+}

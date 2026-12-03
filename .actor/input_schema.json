@@ -1,0 +1,53 @@
+{
+  "title": "App Store Keyword Rank Tracker",
+  "description": "Enter keywords and storefronts. You get one row per keyword × country × rank position.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Search terms to track, exactly as a user would type them into App Store search.",
+      "editor": "stringList",
+      "prefill": ["meditation app", "habit tracker"],
+      "items": { "type": "string" }
+    },
+    "countries": {
+      "title": "Storefronts (country codes)",
+      "type": "array",
+      "description": "Two-letter App Store storefront codes, e.g. us, gb, de, jp, cn, br, in. Use one entry per country.",
+      "editor": "stringList",
+      "prefill": ["us"],
+      "items": { "type": "string" }
+    },
+    "topN": {
+      "title": "Results per keyword and country",
+      "type": "integer",
+      "description": "How many ranking positions to keep for each keyword in each storefront. Apple returns up to ~200 but usually 15-50 for a search.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "appIds": {
+      "title": "Your app IDs (optional)",
+      "type": "array",
+      "description": "Apple app IDs to flag in the results. Rows for these apps get isTracked = true, so you can filter your own rank in one click.",
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "includeDescription": {
+      "title": "Include full app description",
+      "type": "boolean",
+      "description": "Adds the App Store description text to every row. Makes the dataset much bigger.",
+      "default": false
+    },
+    "maxRows": {
+      "title": "Max rows (safety cap)",
+      "type": "integer",
+      "description": "Stops the run after this many rows, so a big keyword × country matrix can't run away with your budget.",
+      "default": 2000,
+      "minimum": 1
+    }
+  },
+  "required": ["keywords"]
+}
