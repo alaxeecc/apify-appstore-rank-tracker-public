@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""App Store keyword ranking — core logic (no Apify SDK dependency)."""
+"""App Store 关键词排名 —— 核心逻辑（不依赖 Apify SDK，方便本机测试）。
+
+数据源：Apple 官方 iTunes Search API（公开、免 key、免登录）
+  https://itunes.apple.com/search?term=<kw>&country=<cc>&entity=software&limit=<n>
+  https://itunes.apple.com/lookup?id=<appId>&country=<cc>
+官方限流约 20 次/分钟，这里默认每请求间隔 3 秒，遇 403/429 退避重试。
+"""
 from __future__ import annotations
 
 import time
@@ -12,7 +18,7 @@ LOOKUP_URL = "https://itunes.apple.com/lookup"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json",
 }
 
@@ -25,6 +31,7 @@ def make_session() -> requests.Session:
 
 def _get_json(session: requests.Session, url: str, params: Dict[str, Any],
               retries: int = 4, base_sleep: float = 4.0) -> Optional[Dict[str, Any]]:
+    """带退避的 GET。200 返回 json；404 返回 None；403/429/5xx 退避重试；最终失败抛异常。"""
     last_err = None
     for attempt in range(retries):
         try:
@@ -52,6 +59,7 @@ def _get_json(session: requests.Session, url: str, params: Dict[str, Any],
 
 def search_keyword(session: requests.Session, keyword: str, country: str,
                    limit: int = 50, pause: float = 3.0) -> List[Dict[str, Any]]:
+    """返回该关键词在该 storefront 的搜索排名结果（顺序即排名）。"""
     params = {
         "term": keyword,
         "country": country.lower(),
@@ -125,6 +133,7 @@ def rank_matrix(session: requests.Session, keywords: List[str], countries: List[
                 top_n: int = 50, tracked_ids: Optional[set] = None,
                 include_description: bool = False, pause: float = 3.0,
                 on_row=None) -> List[Dict[str, Any]]:
+    """关键词 × 国家 矩阵，返回全部行；on_row 回调用于逐条推送（Apify 计费）。"""
     rows: List[Dict[str, Any]] = []
     for kw in keywords:
         kw = (kw or "").strip()
