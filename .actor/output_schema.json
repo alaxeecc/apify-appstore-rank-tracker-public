@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "App Store keyword ranking results",
+  "description": "One row per keyword × country × rank, produced from Apple's official Search API.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Ranking results",
+      "description": "Dataset items with keyword, country, rank, appId, name, developer, rating count, price, currency and App Store link.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
